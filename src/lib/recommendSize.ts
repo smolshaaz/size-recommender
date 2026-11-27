@@ -60,12 +60,12 @@ export function clamp(value: number, min: number, max: number): number {
 function interpolateScore(value: number, anchors: readonly number[]): number {
   if (value <= anchors[0]) {
     const step = anchors[1] - anchors[0];
-    return Math.max(-0.45, (value - anchors[0]) / step);
+    return Math.max(-0.5, (value - anchors[0]) / step);
   }
   const last = anchors.length - 1;
   if (value >= anchors[last]) {
     const step = anchors[last] - anchors[last - 1];
-    return Math.min(last + 0.45, last + (value - anchors[last]) / step);
+    return Math.min(last + 0.5, last + (value - anchors[last]) / step);
   }
   for (let i = 0; i < last; i++) {
     if (value >= anchors[i] && value <= anchors[i + 1]) {
@@ -89,7 +89,8 @@ export function recommendSize(
     wScore * (1 - profile.heightWeightRatio);
   const dominanceBoost = Math.max(0, Math.max(hScore, wScore) - baseScore) * 0.22;
 
-  const score = clamp(baseScore + dominanceBoost, 0, SIZES.length - 1);
+  const rawScore = baseScore + dominanceBoost;
+  const score = clamp(rawScore, 0, SIZES.length - 1);
   const sizeIndex = Math.round(score);
   const size = SIZES[sizeIndex];
   const offset = score - sizeIndex;
@@ -98,7 +99,13 @@ export function recommendSize(
   let fitHint = `Standard fit in ${size}.`;
   let alternateSize: GarmentSize | null = null;
 
-  if (offset > 0.26 && sizeIndex < SIZES.length - 1) {
+  if (rawScore <= -0.15) {
+    fitLabel = 'Smallest size';
+    fitHint = 'Below typical range — XS is the closest fit.';
+  } else if (rawScore >= SIZES.length - 1 + 0.15) {
+    fitLabel = 'Largest size';
+    fitHint = 'Above typical range — XXL is the closest fit.';
+  } else if (offset > 0.26 && sizeIndex < SIZES.length - 1) {
     alternateSize = SIZES[sizeIndex + 1];
     fitLabel = 'Closer fit';
     fitHint = `Between ${size} and ${alternateSize}. Size up to ${alternateSize} for a looser fit.`;
@@ -106,12 +113,6 @@ export function recommendSize(
     alternateSize = SIZES[sizeIndex - 1];
     fitLabel = 'Relaxed fit';
     fitHint = `Between ${alternateSize} and ${size}. Size down to ${alternateSize} for a closer fit.`;
-  } else if (sizeIndex === 0 && offset < -0.2) {
-    fitLabel = 'Relaxed fit';
-    fitHint = 'Smallest available size.';
-  } else if (sizeIndex === SIZES.length - 1 && offset > 0.2) {
-    fitLabel = 'Closer fit';
-    fitHint = 'Upper range of XXL.';
   }
 
   return {
@@ -127,7 +128,7 @@ export function recommendSize(
 }
 
 export function cmToFeetInches(cm: number): { feet: number; inches: number } {
-  const totalInches = Math.round(cm / 2.54);
+  const totalInches = Math.max(0, Math.round(cm / 2.54));
   return {
     feet: Math.floor(totalInches / 12),
     inches: totalInches % 12,
@@ -149,7 +150,7 @@ export function lbsToKg(lbs: number): number {
 export function formatHeight(heightCm: number, unit: HeightUnit): string {
   if (unit === 'cm') return `${Math.round(heightCm)} cm`;
   const { feet, inches } = cmToFeetInches(heightCm);
-  return `${feet}' ${inches}"`;
+  return `${feet}'${inches}"`;
 }
 
 export function formatWeight(weightKg: number, unit: WeightUnit): string {

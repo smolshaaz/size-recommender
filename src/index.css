@@ -12,7 +12,6 @@
   --muted: #f4f4f5;
   --muted-foreground: #71717a;
   --border: #e4e4e7;
-  --input: #e4e4e7;
   --primary: #18181b;
   --primary-foreground: #fafafa;
   --ring: #18181b;
@@ -44,15 +43,12 @@ body {
 /* Card */
 .sr-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 416px;
   background: var(--background);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  overflow: hidden;
 }
 
 /* Header */
@@ -61,16 +57,29 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sr-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .sr-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--foreground);
 }
 
-/* Tabs (shadcn style) */
+.sr-meta {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* Gender Tabs — Fitts's Law: generous 34px hit target */
 .sr-tabs {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
@@ -83,10 +92,11 @@ body {
   border: none;
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--muted-foreground);
-  padding: 4px 12px;
+  min-height: 28px;
+  padding: 4px 14px;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -97,8 +107,9 @@ body {
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
 }
 
-/* Controls */
+/* Controls section (Common Region: Inputs) */
 .sr-controls {
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -107,14 +118,14 @@ body {
 .sr-field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .sr-field-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .sr-label {
@@ -123,87 +134,93 @@ body {
   color: var(--foreground);
 }
 
-.sr-input-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sr-ft-group {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* Numeric Input */
-.sr-num-box {
+/* Joined Numeric Input + Unit Switcher */
+.sr-input-group {
   display: inline-flex;
-  align-items: center;
-  height: 30px;
-  border: 1px solid var(--input);
+  align-items: stretch;
+  height: 34px;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 0 8px;
   background: var(--background);
-  gap: 4px;
+  overflow: hidden;
 }
 
-.sr-num-box:focus-within {
+.sr-input-group:focus-within {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 
+.sr-input-slot {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  cursor: text;
+}
+
+.sr-input-slot-ft {
+  gap: 1px;
+  padding: 0 7px;
+}
+
 .sr-num-input {
-  width: 34px;
+  width: 38px;
   border: none;
   outline: none;
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--foreground);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.sr-num-box-sm .sr-num-input {
-  width: 22px;
+.sr-num-input-xs {
+  width: 18px;
+  text-align: center;
 }
 
-.sr-num-suffix {
+.sr-sep {
   font-size: 12px;
   color: var(--muted-foreground);
   user-select: none;
 }
 
-/* Unit toggle */
-.sr-unit-tabs {
+.sr-unit-switch {
   display: inline-flex;
-  background: var(--muted);
-  border-radius: 6px;
-  padding: 2px;
-  height: 30px;
   align-items: center;
+  background: var(--muted);
+  border-left: 1px solid var(--border);
+  padding: 2px;
+  gap: 1px;
 }
 
-.sr-unit-tab {
+.sr-unit-btn {
   border: none;
   background: transparent;
   font: inherit;
   font-size: 12px;
   font-weight: 500;
   color: var(--muted-foreground);
-  padding: 3px 7px;
+  padding: 0 9px;
+  height: 100%;
   border-radius: 4px;
   cursor: pointer;
 }
 
-.sr-unit-tab.is-active {
+.sr-unit-btn.is-active {
   background: var(--background);
   color: var(--foreground);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.06);
 }
 
-/* Slider (shadcn style) */
+/* Fitts's Law: generous 32px vertical touch/click area around the thin track */
+.sr-slider-hit {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
 .sr-range {
   -webkit-appearance: none;
   appearance: none;
@@ -224,12 +241,12 @@ body {
 .sr-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--background);
   border: 2px solid var(--primary);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.14);
 }
 
 .sr-range:focus-visible::-webkit-slider-thumb {
@@ -238,12 +255,12 @@ body {
 }
 
 .sr-range::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--background);
   border: 2px solid var(--primary);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.14);
 }
 
 .sr-ticks {
@@ -255,76 +272,166 @@ body {
   margin-top: -4px;
 }
 
-/* Recommendation footer */
-.sr-footer {
+.sr-ticks .is-bound {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* Output section (Common Region: Result + Chart) */
+.sr-output {
+  background: #fafafa;
   border-top: 1px solid var(--border);
-  padding-top: 16px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.sr-rec-row {
+.sr-rec-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
 
-.sr-rec-label {
+.sr-rec-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sr-rec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 500;
   color: var(--foreground);
 }
 
+.sr-rec-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
 .sr-rec-hint {
   font-size: 12px;
   color: var(--muted-foreground);
-  margin-top: 2px;
+  line-height: 1.4;
 }
 
+/* Von Restorff Effect: unmistakable focal point */
 .sr-rec-size {
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
   color: var(--foreground);
-  letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
-/* Size scale */
+/* Precision fit meter */
+.sr-meter {
+  position: relative;
+  height: 2px;
+  background: var(--border);
+  margin: 2px 24px -4px;
+}
+
+.sr-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translate(-50%, -50%);
+  transition: left 120ms ease;
+}
+
+/* Interactive size buttons — Fitts's Law: 36px tap height */
 .sr-size-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
+  gap: 5px;
 }
 
-.sr-size-cell {
-  height: 30px;
+.sr-size-btn {
+  position: relative;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font: inherit;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--muted-foreground);
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--background);
+  cursor: pointer;
 }
 
-.sr-size-cell.is-alt {
+.sr-size-btn:hover {
   color: var(--foreground);
-  background: var(--muted);
+  border-color: #d4d4d8;
 }
 
-.sr-size-cell.is-active {
+.sr-size-btn.is-selected {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--primary-foreground);
   font-weight: 600;
 }
 
-/* Garment measurements */
+.sr-rec-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.sr-size-btn.is-selected .sr-rec-dot {
+  background: var(--primary-foreground);
+}
+
+/* Measurements table — Miller's Law: 3 clean chunks */
 .sr-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sr-specs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+.sr-reset-link {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.sr-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
